@@ -73,14 +73,16 @@ class _VpnPageState extends State<VpnPage> {
 
     try {
       final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: const ['conf'],
+        type: FileType.any,
         allowMultiple: false,
         withData: true,
       );
       if (result == null || result.files.isEmpty) return;
 
       final file = result.files.single;
+      if (!file.name.toLowerCase().endsWith('.conf')) {
+        throw const FormatException('اختر ملف إعداد WireGuard بامتداد .conf.');
+      }
       if (file.size > WireGuardProfile.maxBytes) {
         throw const FormatException('حجم ملف الإعداد أكبر من الحد المسموح.');
       }
