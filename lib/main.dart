@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:share_plus/share_plus.dart';
 void main() => runApp(MyApp());
 class MyApp extends StatelessWidget {
   @override
@@ -12,12 +14,26 @@ class VpnScreen extends StatefulWidget {
 }
 class _VpnScreenState extends State<VpnScreen> {
   bool connected = false;
-  String status = "Disconnected";
-  void toggle() {
-    setState(() {
-      connected = !connected;
-      status = connected ? "Connected - Spain 51.48.89.148" : "Disconnected";
-    });
+  String config = """[Interface]
+PrivateKey = 4Ce1tkzsWr5oY675bGCPrYte8P/oPhTpUcq2qcq/Fko=
+Address = 10.8.0.2/24
+DNS = 1.1.1.1
+[Peer]
+PublicKey = 7NgX/HJYjrzQHBeCCiqm/w+yTOcw6cM+/jmJOhpuLkQ=
+Endpoint = 51.48.89.148:51820
+AllowedIPs = 0.0.0.0/0
+PersistentKeepalive = 25""";
+  Future<void> toggle() async {
+    if (!connected) {
+      try {
+        await launchUrl(Uri.parse("wireguard://"), mode: LaunchMode.externalApplication);
+      } catch (e) {
+        await Share.share(config);
+      }
+      setState(() { connected = true; });
+    } else {
+      setState(() { connected = false; });
+    }
   }
   @override
   Widget build(BuildContext context) {
@@ -29,7 +45,7 @@ class _VpnScreenState extends State<VpnScreen> {
           children: [
             Text("MAZ VPN", style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold)),
             SizedBox(height: 10),
-            Text(status, style: TextStyle(color: connected ? Colors.green : Colors.red, fontSize: 18)),
+            Text(connected ? "Connected - Spain" : "Disconnected", style: TextStyle(color: connected ? Colors.green : Colors.red, fontSize: 18)),
             SizedBox(height: 40),
             GestureDetector(
               onTap: toggle,
