@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:wireguard_flutter/wireguard_flutter.dart';
 void main() => runApp(MyApp());
 class MyApp extends StatelessWidget {
   @override
@@ -14,6 +13,7 @@ class VpnScreen extends StatefulWidget {
 }
 class _VpnScreenState extends State<VpnScreen> {
   bool connected = false;
+  final wg = WireGuardFlutter.instance;
   String config = """[Interface]
 PrivateKey = 4Ce1tkzsWr5oY675bGCPrYte8P/oPhTpUcq2qcq/Fko=
 Address = 10.8.0.2/24
@@ -26,12 +26,18 @@ PersistentKeepalive = 25""";
   Future<void> toggle() async {
     if (!connected) {
       try {
-        await launchUrl(Uri.parse("wireguard://"), mode: LaunchMode.externalApplication);
+        await wg.initialize(interfaceName: 'wg0');
+        await wg.startVpn(
+          serverAddress: '51.48.89.148:51820',
+          wgQuickConfig: config,
+          providerBundleIdentifier: 'com.mazvpn.spain_vpn',
+        );
+        setState(() { connected = true; });
       } catch (e) {
-        await Share.share(config);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
       }
-      setState(() { connected = true; });
     } else {
+      await wg.stopVpn();
       setState(() { connected = false; });
     }
   }
@@ -45,7 +51,7 @@ PersistentKeepalive = 25""";
           children: [
             Text("MAZ VPN", style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold)),
             SizedBox(height: 10),
-            Text(connected ? "Connected - Spain" : "Disconnected", style: TextStyle(color: connected ? Colors.green : Colors.red, fontSize: 18)),
+            Text(connected ? "Connected - Spain 🇪🇸" : "Disconnected", style: TextStyle(color: connected ? Colors.green : Colors.red, fontSize: 18)),
             SizedBox(height: 40),
             GestureDetector(
               onTap: toggle,
