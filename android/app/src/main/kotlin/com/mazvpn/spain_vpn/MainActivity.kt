@@ -97,4 +97,13 @@ class MainActivity : FlutterActivity() {
             pendingResult = null
             pendingConfig = null
 
-           
+            if (result == null || configText == null) return
+
+            if (resultCode == Activity.RESULT_OK) {
+                startTunnel(configText, result)
+            } else {
+                result.error("PERMISSION_DENIED", "VPN permission denied", null)
+            }
+        }
+    }
+}
