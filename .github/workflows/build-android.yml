@@ -38,6 +38,28 @@ jobs:
             "$RUNNER_TEMP/android-scaffold"
           cp -R "$RUNNER_TEMP/android-scaffold/android" ./android
 
+      - name: Set Android compile SDK
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          gradle_file = Path("android/app/build.gradle.kts")
+          if gradle_file.exists():
+              pattern = r"compileSdk\s*=\s*(?:flutter\.compileSdkVersion|\d+)"
+              replacement = "compileSdk = 36"
+          else:
+              gradle_file = Path("android/app/build.gradle")
+              pattern = r"compileSdkVersion\s+(?:flutter\.compileSdkVersion|\d+)"
+              replacement = "compileSdkVersion 36"
+
+          source = gradle_file.read_text()
+          updated, replacements = re.subn(pattern, replacement, source, count=1)
+          if replacements != 1:
+              raise SystemExit(f"Could not set compileSdk in {gradle_file}")
+          gradle_file.write_text(updated)
+          PY
+
       - name: Resolve packages and test
         run: |
           flutter pub get
