@@ -1,27 +1,27 @@
-<manifest xmlns:【entity-android¦canonical_name=Android】="http://schemas.android.com/apk/res/android">
-    <uses-permission 【entity-android¦canonical_name=Android】:name="【entity-android¦canonical_name=Android】.permission.INTERNET" />
-    <uses-permission 【entity-android¦canonical_name=Android】:name="【entity-android¦canonical_name=Android】.permission.FOREGROUND_SERVICE" />
-    <uses-permission 【entity-android¦canonical_name=Android】:name="【entity-android¦canonical_name=Android】.permission.ACCESS_NETWORK_STATE" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
-        【entity-android¦canonical_name=Android】:label="MAZ VPN"
-        【entity-android¦canonical_name=Android】:name="${applicationName}"
-        【entity-android¦canonical_name=Android】:icon="@mipmap/ic_launcher">
+        android:label="MAZ VPN"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
 
         <activity
-            【entity-android¦canonical_name=Android】:name=".MainActivity"
-            【entity-android¦canonical_name=Android】:exported="true"
-            【entity-android¦canonical_name=Android】:launchMode="singleTop"
-            【entity-android¦canonical_name=Android】:theme="@style/LaunchTheme"
-            【entity-android¦canonical_name=Android】:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            【entity-android¦canonical_name=Android】:hardwareAccelerated="true"
-            【entity-android¦canonical_name=Android】:windowSoftInputMode="adjustResize">
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
             <meta-data
-                【entity-android¦canonical_name=Android】:name="io.flutter.embedding.【entity-android¦canonical_name=Android】.NormalTheme"
-                【entity-android¦canonical_name=Android】:resource="@style/NormalTheme" />
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
             <intent-filter>
-                <action 【entity-android¦canonical_name=Android】:name="【entity-android¦canonical_name=Android】.intent.action.MAIN" />
-                <category 【entity-android¦canonical_name=Android】:name="android.intent.category.LAUNCHER" />
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
