@@ -35,7 +35,7 @@ class VpnPage extends StatefulWidget {
 }
 
 class _VpnPageState extends State<VpnPage> {
-  final WireGuardFlutter _wireGuard = WireGuardFlutter.instance;
+  final _wireGuard = WireGuardFlutter.instance;
   StreamSubscription<VpnStage>? _stageSubscription;
   WireGuardProfile? _profile;
   String? _profileName;
